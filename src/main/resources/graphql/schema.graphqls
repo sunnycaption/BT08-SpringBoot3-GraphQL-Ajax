@@ -1,0 +1,72 @@
+# ================== TYPES ==================
+type Category {
+    id: ID!
+    name: String!
+    images: String
+}
+
+type Product {
+    id: ID!
+    title: String!
+    quantity: Int
+    description: String
+    price: Float!
+    category: Category
+}
+
+type ProductPage {
+    content: [Product]!
+    pageNumber: Int!
+    pageSize: Int!
+    totalElements: Int!
+    totalPages: Int!
+}
+
+type CategoryPage {
+    content: [Category]!
+    pageNumber: Int!
+    pageSize: Int!
+    totalElements: Int!
+    totalPages: Int!
+}
+
+# ================== INPUTS ==================
+input ProductInput {
+    title: String!
+    quantity: Int
+    description: String
+    price: Float!
+    categoryId: ID
+}
+
+input CategoryInput {
+    name: String!
+    images: String
+}
+
+# ================== QUERY ==================
+type Query {
+    # Tat ca product co price tu thap den cao (trang home)
+    productsSortedByPrice: [Product]
+    # Tat ca product cua 01 category (trang home)
+    productsByCategory(categoryId: ID!): [Product]
+    productById(id: ID!): Product
+    # Tim kiem + phan trang product
+    products(keyword: String = "", page: Int = 0, size: Int = 5): ProductPage
+
+    allCategories: [Category]
+    categoryById(id: ID!): Category
+    # Tim kiem + phan trang category
+    categories(keyword: String = "", page: Int = 0, size: Int = 5): CategoryPage
+}
+
+# ================== MUTATION ==================
+type Mutation {
+    createProduct(input: ProductInput!): Product
+    updateProduct(id: ID!, input: ProductInput!): Product
+    deleteProduct(id: ID!): Boolean
+
+    createCategory(input: CategoryInput!): Category
+    updateCategory(id: ID!, input: CategoryInput!): Category
+    deleteCategory(id: ID!): Boolean
+}
